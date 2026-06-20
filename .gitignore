@@ -1,0 +1,8 @@
+node_modules/
+dist/
+temp_ytdl/
+temp_ytdl_subs/
+*.log
+.DS_Store
+Thumbs.db
+nul

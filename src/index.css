@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Body / Root ────────────────────────────────────────────────────────── */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── Dark scrollbar ─────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a #1e1e1e;
+}
+
+/* ─── React Flow overrides ───────────────────────────────────────────────── */
+
+.react-flow__background {
+  background-color: #141414 !important;
+}
+
+.react-flow__minimap {
+  background-color: #1e1e1e !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls {
+  border: 1px solid #2a2a2a !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls button {
+  background-color: #1e1e1e !important;
+  border-bottom: 1px solid #2a2a2a !important;
+  color: #888 !important;
+  fill: #888 !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: #252525 !important;
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+.react-flow__node {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__connection-line {
+  stroke-width: 2;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  border: 2px solid #1e1e1e !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  pointer-events: all !important;
+  cursor: crosshair !important;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ─── Glassmorphism utilities ────────────────────────────────────────────── */
+
+@layer utilities {
+  .glass {
+    background: rgba(30, 30, 30, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-dark {
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ─── Node card base (ComfyUI look) ───────────────────────────────────────── */
+
+.node-card {
+  background: #1b1b1f;
+  border: 2px solid #2b2b33;
+  border-radius: 6px;
+  overflow: visible;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.node-card:hover {
+  border-color: #3b3b44;
+}
+
+.node-card.selected {
+  border-color: #ff9900 !important; /* ComfyUI classic orange selection */
+  box-shadow: 0 0 12px rgba(255, 153, 0, 0.4);
+}
+
+.node-card-header {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.node-card-body {
+  padding: 8px 10px 6px;
+}
+
+/* ComfyUI style widgets overrides */
+.node-card input[type="text"],
+.node-card input[type="number"],
+.node-card select,
+.node-card textarea {
+  background: #101012 !important;
+  border: 1px solid #2d2d35 !important;
+  border-radius: 4px !important;
+  color: #dfdfed !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  padding: 3px 6px !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.node-card input[type="text"]:focus,
+.node-card input[type="number"]:focus,
+.node-card select:focus,
+.node-card textarea:focus {
+  border-color: #ff9900 !important;
+}
+
+.node-card label {
+  color: #8f8f9f;
+  font-weight: 600;
+}
+
+.node-card input[type="range"] {
+  height: 5px;
+  border-radius: 3px;
+  background: #101012;
+  outline: none;
+}
+
+.node-card input[type="range"]::-webkit-slider-thumb {
+  background: #ff9900;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* ─── Animated glow for active ports ─────────────────────────────────────── */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    box-shadow: 0 0 4px currentColor;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px currentColor;
+  }
+}
+
+.port-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ─── Flow particle animation on edges ───────────────────────────────────── */
+
+@keyframes flow-particle {
+  0% {
+    stroke-dashoffset: 20;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.edge-animated {
+  stroke-dasharray: 5 5;
+  animation: flow-particle 0.6s linear infinite;
+}
+
+/* ─── Glowing connection wires ──────────────────────────────────────────── */
+
+@keyframes edge-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(0, 229, 255, 0.15));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.35));
+  }
+}
+
+.react-flow__edge-path {
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #00E5FF !important;
+  stroke-width: 3 !important;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6));
+  animation: edge-glow-pulse 2s ease-in-out infinite;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #00E5FF !important;
+  stroke-width: 2.5 !important;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.4));
+}
+
+/* ─── Edge animation dash flow ──────────────────────────────────────────── */
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 8 4;
+  animation: edge-dash-flow 0.8s linear infinite;
+}
+
+@keyframes edge-dash-flow {
+  0% {
+    stroke-dashoffset: 12;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ─── Connection line while dragging ────────────────────────────────────── */
+
+.react-flow__connection-line {
+  stroke: #00E5FF !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: 6 3;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.5));
+  animation: edge-dash-flow 0.5s linear infinite;
+}
+
+/* ─── Smooth transitions ────────────────────────────────────────────────── */
+
+.transition-fast {
+  transition: all 0.15s ease;
+}
+
+.transition-medium {
+  transition: all 0.25s ease;
+}
+
+.transition-slow {
+  transition: all 0.4s ease;
+}
+
+/* ─── Focus ring utility ────────────────────────────────────────────────── */
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #00e5ff;
+}
+
+/* ─── Accessibility: reduced motion ─────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .react-flow__edge-path.animated {
+    animation: none !important;
+  }
+
+  .node-card:hover {
+    box-shadow: none !important;
+  }
+
+  .edge-animated {
+    animation: none !important;
+  }
+
+  .port-glow {
+    animation: none !important;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.5;
+    }
+  }
+}
